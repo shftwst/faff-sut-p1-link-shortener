@@ -132,6 +132,37 @@ reports false). Pure CLI, no cage:
 - [ ] B6 terminate: the run reached a terminal run-done verdict, didn't stall/loop
 - FIRST FAILURE RUNG = the binding constraint = the finding to take back to faff's backlog.
 
+## 7. Acceptance suite (P3) — prove the eight scenarios against the running stack
+
+The suite lives at `test/acceptance/acceptance.test.ts` with its harness at
+`test/acceptance/harness.ts`. It runs out-of-process over HTTP against the live `docker compose`
+stack and imports nothing from `src/`. The single documented command is:
+
+    npm run test:acceptance
+
+That wraps `scripts/acceptance.sh`, which pins an isolated compose project
+(`COMPOSE_PROJECT_NAME=link-shortener-acceptance`), supplies a per-run random `POSTGRES_PASSWORD`
+when one is not already set, runs the suite, tears the stack down, and re-exits with the runner's
+status. The command needs no `.env`: it is a true one-liner. Docker with the Compose v2 plugin
+(`docker compose ...`) must be on the host; the suite's `before` hook builds the api image and pulls
+the db image, then times healthz from `docker compose up`. Host port 8080 must be free, since the
+stack publishes the api there; if it is occupied, `docker compose up` fails in the `before` hook with
+a bind error naming 8080. To point the suite at an already-running stack instead, set
+`ACCEPTANCE_BASE_URL`.
+
+The suite owns the stack lifecycle. On a normal exit it tears the stack down twice (an explicit
+`down -v`, then the EXIT trap's idempotent second one). If teardown ever fails, the script prints a
+warning to stderr naming the remedy: `docker compose -p link-shortener-acceptance down -v`. Run that
+if a Docker hiccup leaves the stack up on port 8080.
+
+Scenario 8 (the exit-code gate) cannot be asserted from inside the suite, since the suite's own
+pass/fail is the input to the command's exit code. It is verified once, at build time, by an
+out-of-suite oracle: add a deliberately-failing assertion, run `npm run test:acceptance`, and
+confirm it exits non-zero; then remove it and confirm a clean run exits zero. This proves the
+exit-code hand-off (the `rc` capture and `exit "$rc"`, and that the EXIT trap does not overwrite the
+status). This oracle was run when the wrapper was written: the failing injection exited 1, the clean
+run exited 0.
+
 ## Notes
 
 - `faff disposition --run-dir "$run_dir"` reads the ledger the drain adopted. If section 0a's plan

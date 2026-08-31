@@ -7,6 +7,7 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "tsx --test test/*.test.ts",
+    "test:acceptance": "bash scripts/acceptance.sh",
     "migrate": "node-pg-migrate up -m migrations"
   },
   "dependencies": {
