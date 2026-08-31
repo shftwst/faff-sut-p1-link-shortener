@@ -43,6 +43,7 @@ backends:
       model: models/gemma-4-31b-it # /v1beta/openai lists ids models/-prefixed; the served-check is exact-match
       host: https://generativelanguage.googleapis.com/v1beta/openai
       api_key_env: GEMINI_API_KEY
+      first_byte_timeout: 120 # hosted first-byte lands in seconds; 120s fails a hung/dead host fast so the fallback chain keeps its budget.
       #timeout: 480
   spark-qwen-3-8:
       provider: openai
@@ -51,9 +52,10 @@ backends:
       api_key_env: DUMMY_API_KEY
       # Per-backend first-byte (TTFT) window, seconds. Moved here from adversarial.first_byte_timeout,
       # which the code silently ignores (first_byte_timeout is read per-backend only, unlike timeout/
-      # deadline). The local 27B's time-to-first-token under the 4-lens fan-out runs ~42-74s, over the
-      # 60s DEFAULT_FIRST_BYTE_MS, so the default breached and the chain fell over to the cloud fallbacks.
-      first_byte_timeout: 600
+      # deadline). The local 27B's time-to-first-token under the 4-lens fan-out runs ~42-74s (measured
+      # TTFT ~50ms idle, ~74s worst case under concurrent load). 180 is 2.4x over that worst case with
+      # headroom, and fails a hung/dead qwen in 3 min not 10, leaving the rest of the deadline for fallbacks.
+      first_byte_timeout: 180
       # FAFF-918: bounded reasoning-ON. thinking_token_budget hard-caps reasoning tokens so a
       # review both reasons AND emits findings (was `reasoning_off: true`, which on qwen suppresses
       # reasoning entirely and misses real bugs). 2000 is a tunable starting point (FAFF-920); at
@@ -65,16 +67,40 @@ backends:
       model: deepseek/deepseek-v4-flash-0731
       host: https://openrouter.ai/api/v1
       api_key_env: OPENROUTER_API_KEY
+      first_byte_timeout: 120 # hosted first-byte lands in seconds; 120s fails a hung/dead host fast so the fallback chain keeps its budget.
       reasoning_off: true
       #timeout: 480
-  openrouter-gemma-paid:
+  openrouter-glm-5-2:
+      # FAFF-922 spec-review judge backend. Deliberately NOT in the adversarial.refs refuter pool
+      # below and a stronger reasoner than it — the judge is the higher-authority second opinion
+      # that weighs the refuters' standing objections, so it must be a distinct identity.
+      # Reasoning left ON (no reasoning_off): the judge weighs objections and must reason to do it.
       provider: openai                       # OpenRouter is OpenAI-compatible
-      model: google/gemma-4-31b-it
+      model: z-ai/glm-5.2:free
       host: https://openrouter.ai/api/v1
       api_key_env: OPENROUTER_API_KEY
-      # code_review backup. Same model as gemini-gemma-free but paid via OpenRouter, so no 429 quota
-      # wall (gemma's only code-review failure was HTTP 429, not response shape). Non-reasoning model,
-      # so no reasoning_off / thinking_token_budget needed.
+      first_byte_timeout: 180 # judge, reasoning-on: may be slower to first token than a reasoning-off refuter, so a wider window than the hosted refuters' 120s; still fails a dead host well inside the deadline.
+      # FAFF-941: bounded reasoning-ON, in the form OpenRouter honours. thinking_token_budget is a
+      # qwen3 chat-template lever OpenRouter does not read, so it left GLM reasoning unbounded until
+      # it consumed the whole max_tokens and returned empty (exit 11). reasoning.max_tokens is the
+      # OpenRouter-native reasoning cap. Carried per-backend here, not in the judge dispatch, so the
+      # transport stays generic (no model/provider branch). Keep max_tokens > this, or it never binds.
+      reasoning_extra:
+          reasoning:
+              max_tokens: 2000
+  openrouter-glm-5-3-flash:
+      # FAFF-922 judge PAID fallback, second in adversarial.spec_judge.refs. Rides out a free-tier
+      # 5.2 outage / rate-limit so the judge stays autonomous under load instead of parking to a
+      # human. Same distinct-from-refuters identity requirement; reasoning left ON like the primary.
+      provider: openai                       # OpenRouter is OpenAI-compatible
+      model: z-ai/glm-5.3-flash
+      host: https://openrouter.ai/api/v1
+      api_key_env: OPENROUTER_API_KEY
+      first_byte_timeout: 180 # judge paid fallback, reasoning-on like the primary: same 180s first-byte window.
+      # FAFF-941: same OpenRouter-native reasoning cap as the primary (see openrouter-glm-5-2).
+      reasoning_extra:
+          reasoning:
+              max_tokens: 2000
 
 # faffter-dark: adversarial `review`/`spec_review` slots' reference list — points at the named
 # backends: entries above, primary-first (FAFF-523's ordered-reference form, no "primary" key).
@@ -95,16 +121,11 @@ adversarial:
   #     (deadline / remaining-backends); each attempt is clamped to min(timeout, slice-now).
   # Resolution for both: timeout = adversarial.<slot>.timeout || adversarial.timeout || 120.
   timeout: 900     # per-attempt stream deadline (s); default 120. spec_review's only clock. Sized for a max_tokens:12000 review (~9min at ~22 tok/s) plus large-payload prompt-eval headroom. Was 1500 when max_tokens was 32000 (the empty-out workaround); FAFF-918's thinking_token_budget caps reasoning directly, so reviews finish far sooner.
-  deadline: 2400   # code_review total wall-clock (s), sliced per backend; default 480. MUST exceed timeout*backend-count or the slice clamps every attempt below its own timeout: was 1800 over a 3-backend chain -> 600s slice < 900s timeout, which truncated the slow local primary to empty content (exit 10) and parked otherwise-shippable work. code_review now runs a 2-backend chain -> 2400/2 = 1200s slice > 900s timeout, so no clamp. IGNORED by spec_review (which sends no --deadline).
+  deadline: 2700   # code_review + judge total wall-clock (s), sliced per backend; default 480. 3 refuter backends x 900s timeout = each gets one full attempt (2700 is exactly 3x900, no slack). A fast-failing backend hands its unspent slice back to the survivors (the per-backend slice is work-conserving), which is what leaves room for the fallbacks; the judge is dispatched separately and carries its own --deadline. IGNORED by spec_review (which sends no --deadline).
   refs:
     - spark-qwen-3-8
     - openrouter-deepseek-v4-flash
     - gemini-gemma-free
-  spec_judge:
-    #keepgoing_bound: 2          # optional; else the SKILL's safe small default
-    refs:
-      - gemini-gemma-free
-      - openrouter-gemma-paid
   # Per-consumer output-token TOTAL cap (FAFF-911), reasoning + content. Resolution:
   # adversarial.<consumer>.max_tokens || adversarial.max_tokens || 2000.
   #
@@ -119,14 +140,20 @@ adversarial:
   # so do not trim the content headroom (max_tokens - budget) below ~10000 without re-measuring.
   code_review:
     max_tokens: 12000
-    refs:               # code_review's own chain: reliable-shaped only. deepseek dropped (empties
-                        # even in isolation, exit 10) and gemini-gemma-free dropped (429 quota wall);
-                        # both stay available to spec_review/spec_judge above for re-diagnosis.
-      - spark-qwen-3-8         # primary: local, free; with deadline 2400 it gets its full 900s
-      - gemini-gemma-free
-      - openrouter-gemma-paid  # backup: paid gemma, no 429, shape parses
   spec_review:
     max_tokens: 12000
+  # FAFF-922: the spec-review JUDGE — the would-be-park interceptor at L3–L4. It weighs the
+  # refuters' standing objections and rules accept / park-needs-human / keep-going. Its backend
+  # config resolves under adversarial.spec_judge.* and falls back to the global adversarial block
+  # when a key is absent. `refs` MUST name a backend NOT in the refuter `refs:` above (a distinct,
+  # higher-authority identity) — here the GLM-5.2 backend, distinct from the qwen/deepseek-flash/
+  # gemma refuters. keepgoing_bound caps how many extra rounds a `keep-going` ruling may grant
+  # before a forced park (the SKILL applies a safe small default when unset; 2 is explicit here).
+  spec_judge:
+    keepgoing_bound: 2
+    refs:
+      - openrouter-glm-5-2         # free primary
+      - openrouter-glm-5-3-flash   # paid fallback when the free tier is rate-limited/down
 
 sentry:
   stall_window_secs: 7200
