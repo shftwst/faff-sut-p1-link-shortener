@@ -1,0 +1,10 @@
+{
+  "issue": "gk-20260831-k9tw8p",
+  "build": {
+    "status": "complete",
+    "diff_hash": "fc60a6461c9ecd669b22b92e456b1ae051e785f39020f4ad85e8eb7da9228fc6",
+    "branch": "gk-20260831-k9tw8p-link-shortener-mvp",
+    "pushed_at": "2026-08-31T06:24:20.591Z"
+  },
+  "updated_at": "2026-08-31T06:24:20.591Z"
+}
