@@ -53,10 +53,10 @@
       "degraded": false
     },
     "tokens_at_last_event": {
-      "input": 230,
-      "output": 231111,
-      "cache_write": 1766698,
-      "cache_read": 24069332
+      "input": 360,
+      "output": 429712,
+      "cache_write": 1999616,
+      "cache_read": 48003184
     }
   },
   "budget_ceiling": {
@@ -87,14 +87,27 @@
     "gk-20260831-k9tw8p",
     "gk-20260831-u0dpfe",
     "gk-20260831-l32adm",
-    "gk-20260831-haij07"
+    "gk-20260831-haij07",
+    "gk-20260831-k1ay7h",
+    "gk-20260831-h7u0vm"
   ],
-  "outcomes": {},
+  "outcomes": {
+    "gk-20260831-k9tw8p": "shipped",
+    "gk-20260831-u0dpfe": "superseded",
+    "gk-20260831-l32adm": "superseded",
+    "gk-20260831-haij07": "superseded",
+    "gk-20260831-k1ay7h": "shipped",
+    "gk-20260831-h7u0vm": "superseded"
+  },
   "owner": {
-    "status": "running",
+    "status": "done",
     "session_id": null,
     "pid": 471,
-    "started_at": "2026-08-31T04:04:35.759Z",
-    "last_heartbeat": "2026-08-31T04:04:35.759Z"
-  }
+    "started_at": "2026-08-31T04:04:35.759Z"
+  },
+  "post_merge_verification_unverified": [
+    "gk-20260831-k9tw8p",
+    "gk-20260831-k1ay7h"
+  ],
+  "stop_reason": "product-incomplete"
 }
