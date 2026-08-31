@@ -1,6 +1,6 @@
 # ADR 0002 — Run schema migrations at api boot via node-pg-migrate
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Provenance:** loop
 - **Date:** 2026-08-31
 - **Issue:** gk-20260831-k9tw8p

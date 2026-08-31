@@ -1,6 +1,6 @@
 # ADR 0001 — Random base62 code with a unique constraint and bounded retry
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Provenance:** loop
 - **Date:** 2026-08-31
 - **Issue:** gk-20260831-k9tw8p
