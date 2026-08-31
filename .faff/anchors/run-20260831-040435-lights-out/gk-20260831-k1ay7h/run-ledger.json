@@ -1,0 +1,110 @@
+{
+  "run_id": "run-20260831-040435-lights-out",
+  "level": "L4",
+  "armed": {
+    "admissibility": "live",
+    "spec_review": "live",
+    "terminating": "live",
+    "budget": "live",
+    "observability": "live",
+    "kill_switch": "live",
+    "holdout": "live",
+    "container": "live"
+  },
+  "enforced": {
+    "admissibility": true,
+    "spec_review": true,
+    "terminating": true,
+    "budget": true,
+    "observability": true,
+    "kill_switch": true,
+    "holdout": true,
+    "container": true
+  },
+  "banner": "faff lights-out — L4 (preview) run banner\n  level: L4 (preview)   container: contained   convergence: forced\n  guardrails (8):\n    ● admissibility  reachable:live      enforced       (faff admissible --lights-out)\n    ● spec_review    reachable:live      enforced       (faff contract spec-review-verdict)\n    ● terminating    reachable:live      enforced       (faff run-done)\n    ● budget         reachable:live      enforced       (faff budget check)\n    ● observability  reachable:live      enforced       (faff events)\n    ● kill_switch    reachable:live      enforced       (faff sentry check)\n    ● holdout        reachable:live      enforced       (faff holdout / faff prdr coverage)\n    ● container      reachable:live      enforced       (faff container-check)\n  floor: no-execute ✓ static  ·  worktree-isolation ✓ checked  ·  autonomous-contract ✓ static\n  status: ARMED — 8/8 enforced\n  degraded (proceeding):\n    ⚠ corrective-integrity: no FAFF_INTEGRITY_BOUNDARY declaration in pid-1 environ — proceeding on the FAFF-518 digest custody floor (unconditional per L4 run, FAFF-520 obligation 5). For the stronger mount-asserted basis, compose the value with `faff integrity-boundary` once the cage read-only-mounts the integrity dirs (FAFF-517)",
+  "budget": {
+    "envelope": {
+      "ceilings": {
+        "until": null,
+        "max_attempts": 30,
+        "tokens": 300000000,
+        "cost": null
+      },
+      "until_invalid": null,
+      "price_per_mtok_removed": null,
+      "at_ceiling": "stop",
+      "price_per_mtok": 0,
+      "pricing": "map",
+      "window": null,
+      "allow_unmetered": []
+    },
+    "tokens_at_start_by_model_class": {
+      "claude-fable-5": {
+        "input": 8,
+        "output": 1402,
+        "cache_write": 50359,
+        "cache_read": 93688
+      }
+    },
+    "tokens_at_start": 145457,
+    "measure_session_id": "860f24ce-ae21-40b4-a64d-52f8c1514f05",
+    "metering": {
+      "source_at_mint": "transcript",
+      "degraded": false
+    },
+    "tokens_at_last_event": {
+      "input": 272,
+      "output": 295125,
+      "cache_write": 1853014,
+      "cache_read": 31224980
+    }
+  },
+  "budget_ceiling": {
+    "until": null,
+    "max_attempts": 30,
+    "tokens": 300000000,
+    "cost": null
+  },
+  "dial_profile": {
+    "appetite": "full",
+    "convergence": "forced",
+    "slots": {
+      "review": "faffter-dark-adversarial-review",
+      "spec_review": "faffter-dark-spec-review"
+    },
+    "gates": null
+  },
+  "prd_creative_licence": "broad",
+  "prd_root_container": "link-shortener",
+  "corrective_authority": "channel-D-only",
+  "container": "contained",
+  "floor": {
+    "no_execute": true,
+    "worktree_isolation": true,
+    "autonomous_contract": true
+  },
+  "admitted": [
+    "gk-20260831-k9tw8p",
+    "gk-20260831-u0dpfe",
+    "gk-20260831-l32adm",
+    "gk-20260831-haij07",
+    "gk-20260831-k1ay7h",
+    "gk-20260831-h7u0vm"
+  ],
+  "outcomes": {
+    "gk-20260831-k9tw8p": "shipped",
+    "gk-20260831-u0dpfe": "superseded",
+    "gk-20260831-l32adm": "superseded",
+    "gk-20260831-haij07": "superseded"
+  },
+  "owner": {
+    "status": "done",
+    "session_id": null,
+    "pid": 471,
+    "started_at": "2026-08-31T04:04:35.759Z",
+    "last_heartbeat": "2026-08-31T06:58:24.505Z"
+  },
+  "post_merge_verification_unverified": [
+    "gk-20260831-k9tw8p"
+  ]
+}
