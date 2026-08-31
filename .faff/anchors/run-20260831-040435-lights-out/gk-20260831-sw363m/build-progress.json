@@ -1,0 +1,10 @@
+{
+  "issue": "gk-20260831-sw363m",
+  "build": {
+    "status": "complete",
+    "diff_hash": "7cd5cc4c493f563af6d986495b02dce30c5fcef25e6379f45bfab68eff4ad88b",
+    "branch": "gk-20260831-sw363m-acceptance-suite",
+    "pushed_at": "2026-08-31T16:04:27.000Z"
+  },
+  "updated_at": "2026-08-31T16:04:27.000Z"
+}
