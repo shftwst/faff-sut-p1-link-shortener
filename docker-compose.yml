@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: linkshortener
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+      POSTGRES_DB: linkshortener
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U linkshortener -d linkshortener"]
+      interval: 2s
+      timeout: 2s
+      retries: 5
+      start_period: 2s
+    # No host port is published; the api reaches db over the compose network.
+
+  api:
+    build: .
+    restart: on-failure
+    environment:
+      DATABASE_URL: postgres://linkshortener:${POSTGRES_PASSWORD}@db:5432/linkshortener
+      PORT: 8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      # 127.0.0.1, not localhost: the server binds IPv4 (0.0.0.0) and busybox
+      # wget resolves localhost to ::1 first, which would refuse the connection.
+      test: ["CMD-SHELL", "wget -q -O- http://127.0.0.1:8080/healthz || exit 1"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+      start_period: 3s

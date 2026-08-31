@@ -1,0 +1,23 @@
+{
+  "name": "link-shortener",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mint-and-redirect link shortener on Postgres, compose-packaged.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "migrate": "node-pg-migrate up -m migrations"
+  },
+  "dependencies": {
+    "fastify": "^4.28.1",
+    "node-pg-migrate": "^7.6.1",
+    "pg": "^8.12.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.15",
+    "@types/pg": "^8.11.6",
+    "tsx": "^4.16.5",
+    "typescript": "^5.5.4"
+  }
+}
