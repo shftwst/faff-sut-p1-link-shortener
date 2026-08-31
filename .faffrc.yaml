@@ -152,8 +152,8 @@ adversarial:
   spec_judge:
     keepgoing_bound: 2
     refs:
-      - openrouter-glm-5-2         # free primary
       - openrouter-glm-5-3-flash   # paid fallback when the free tier is rate-limited/down
+      - openrouter-glm-5-2         # free primary
 
 sentry:
   stall_window_secs: 7200
