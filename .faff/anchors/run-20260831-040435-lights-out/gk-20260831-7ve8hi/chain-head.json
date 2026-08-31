@@ -1,0 +1,8 @@
+{
+  "run_id": "run-20260831-040435-lights-out",
+  "issue": "gk-20260831-7ve8hi",
+  "head_seq": 46,
+  "head_sha256": "b69d597168f63c3b7a9be68693fd2d1d4a73cb6431213642344db37416b74907",
+  "line_count": 47,
+  "schema_floor": 2
+}

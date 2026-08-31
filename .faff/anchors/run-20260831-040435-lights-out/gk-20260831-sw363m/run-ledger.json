@@ -53,10 +53,10 @@
       "degraded": false
     },
     "tokens_at_last_event": {
-      "input": 360,
-      "output": 429712,
-      "cache_write": 1999616,
-      "cache_read": 48003184
+      "input": 238,
+      "output": 253181,
+      "cache_write": 1718150,
+      "cache_read": 29189709
     },
     "sessions": [
       {
@@ -133,7 +133,8 @@
     "gk-20260831-haij07",
     "gk-20260831-k1ay7h",
     "gk-20260831-h7u0vm",
-    "gk-20260831-sw363m"
+    "gk-20260831-sw363m",
+    "gk-20260831-7ve8hi"
   ],
   "outcomes": {
     "gk-20260831-k9tw8p": "shipped",
@@ -141,19 +142,22 @@
     "gk-20260831-l32adm": "superseded",
     "gk-20260831-haij07": "superseded",
     "gk-20260831-k1ay7h": "shipped",
-    "gk-20260831-h7u0vm": "superseded"
+    "gk-20260831-h7u0vm": "superseded",
+    "gk-20260831-sw363m": "shipped",
+    "gk-20260831-7ve8hi": "superseded"
   },
   "owner": {
-    "status": "running",
+    "status": "done",
     "epoch": 1,
-    "session_id": null,
+    "session_id": "91c3cd49-c5a8-4004-b557-d727953346d9",
     "pid": 546,
     "started_at": "2026-08-31T13:58:13.200Z",
-    "last_heartbeat": "2026-08-31T13:58:13.200Z"
+    "last_heartbeat": "2026-08-31T16:17:12.043Z"
   },
   "post_merge_verification_unverified": [
     "gk-20260831-k9tw8p",
-    "gk-20260831-k1ay7h"
+    "gk-20260831-k1ay7h",
+    "gk-20260831-sw363m"
   ],
   "owner_history": [
     {
@@ -190,5 +194,6 @@
         ]
       }
     }
-  ]
+  ],
+  "stop_reason": "converged/both-dry"
 }
