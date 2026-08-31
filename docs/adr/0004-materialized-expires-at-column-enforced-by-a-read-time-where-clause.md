@@ -1,6 +1,6 @@
 # ADR 0004 — Materialized expires_at column enforced by a read-time WHERE clause
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Provenance:** loop
 - **Date:** 2026-08-31
 - **Issue:** gk-20260831-k1ay7h
