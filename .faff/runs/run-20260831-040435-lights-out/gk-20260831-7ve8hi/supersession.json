@@ -1,0 +1,8 @@
+{
+  "issue": "gk-20260831-7ve8hi",
+  "superseded_by": [
+    "gk-20260831-sw363m"
+  ],
+  "reason": "deliverable landed on main within the P3 acceptance-suite project build (merge 0662efd): the durability and TTL acceptance tests plus the pass gate ship as part of the single acceptance suite, not as an independent build",
+  "merge_sha": "0662efd521d61c59a45bf5ebb4fe8d2a340aa609"
+}

@@ -1,0 +1,20 @@
+## Adversarial findings — openai/unsloth/Qwen3.8-27B-NVFP4 (chain[0], host: config)
+
+
+
+## Refutation — architectural
+
+### major: The spec's own DONE gate is unsound — it certifies a build that fails a ratified goal
+- claim: The spec's definition of done cannot detect its single most important defect. The ratified goals include "An optional time-to-live is honoured: an expired code stops resolving," and the PRD's acceptance criteria include the `ttl_seconds: 1` → 404-after-2s scenario. The spec defers that enforcement to a later project, but its DONE section and smoke test contain no check that would catch a build which silently drops `expires_at` or never wires the read-path predicate the spec promises. The spec's own extension-point claim — "the read path in `GET /{code}` gains an `expires_at > now()` predicate, and `expires_at` is already persisted by this increment" — is load-bearing for the later TTL project, yet nothing in DONE verifies the predicate is actually reachable.
+- evidence: Spec §2 (TTL deferred), §9 DONE (no TTL line), §9 smoke test (no TTL step); ratified-scope.md goal line "An optional time-to-live is honoured: an expired code stops resolving"; PRD acceptance criterion 4.
+- predicted_consequence: A build that satisfies every DONE checkbox ships a service where an expired code still 302-redirects, the TTL project's "additive" extension point is a lie because the predicate was never validated, and the only thing that catches it is the later acceptance suite — which the spec also defers. The gap is invisible until the third project, at which point the "additive" claim is already broken.
+
+### minor: The 60-second healthz budget is a single point of failure with no fallback
+- claim: The spec's 60-second budget for `/healthz` to return 200 is the sum of the db healthcheck (10 × 3s = 30s) and the api healthcheck (20 × 3s = 60s), but the api's `depends_on: service_healthy` gate means the api container does not start until the db is healthy. If the db takes the full 30s to become healthy, the api has only 30s left for its own 20-retry budget. The spec's boot procedure adds a bounded retry (10 attempts, 1s apart) for the migration step, but that retry is inside the api container's entrypoint and does not extend the compose healthcheck budget. The spec never establishes that the 60s budget is sufficient under the worst-case db warm-up.
+- evidence: Spec §4 deployment topology (db healthcheck 10×3s, api healthcheck 20×3s, `depends_on: service_healthy`), §5 boot procedure (10 attempts, 1s apart), §9 DONE ("GET /healthz returns 200 within 60 seconds").
+- predicted_consequence: On a slow or cold-start docker host, the db takes 30s to pass `pg_isready`, the api starts, the migration retry consumes up to 10s, and the api healthcheck has only ~20s of its 60s budget left. If the first few healthcheck probes land during the migration retry window, the api is not yet listening and the probes fail. The 60s budget is met only if the db warm-up is fast; the spec has no fallback or diagnostic for the case where it isn't.
+
+### observation: The spec's deferral of TTL and the test suite is a scoping decision, not a settled precedent
+- claim: The spec defers TTL enforcement and the acceptance test suite to later projects. The ratified scope lists both as goals, not non-goals, so the deferral is not settled by the ratified scope. However, the deferral is architecturally sound: the schema stores `expires_at`, the API contract accepts `ttl_seconds`, and the read-path predicate is a clean additive extension. The objection is not that the deferral is wrong, but that the spec's DONE gate does not verify the extension point is real (see the major objection above).
+- evidence: Spec §2 (TTL and test suite deferred), ratified-scope.md goal lines "An optional time-to-live is honoured" and "An automated test suite covers every acceptance scenario below and passes."
+- predicted_consequence: not separately stated — the deferral itself is a valid scoping choice; the defect is in the DONE gate, which is raised as a major objection.

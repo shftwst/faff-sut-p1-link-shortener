@@ -1,0 +1,20 @@
+[
+ {"lens":"architectural","outcome":"refuted","objections":[
+   {"severity":"major","summary":"restart: on-failure policy can double-restart, racing the durability read","claim":"docker compose restart interacting with restart:on-failure leaves the single-restart/genuine-reboot assumption unproven","evidence":"docker-compose.yml restart: on-failure; section 4 restart readiness","predicted_consequence":"durability read races a second restart; flaky or vacuous proof","spec_anchor":"how-behaviour"},
+   {"severity":"minor","summary":"up -d can pull postgres image inside the 60s budget","claim":"db image pull is counted in the timed window; build vs startup separation only covers the api image","evidence":"section 4 separating build; docker-compose db image","predicted_consequence":"cold image cache eats the budget; false negative on scenario 7","spec_anchor":"how-behaviour"},
+   {"severity":"observation","summary":"scenario 7 tautological given the before-hook readiness gate","claim":"before hook already fails >60s","evidence":"section 4","predicted_consequence":"not separately stated","spec_anchor":"how-behaviour"}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"},
+ {"lens":"infosec","outcome":"refuted","objections":[
+   {"severity":"minor","summary":"leaked acceptance stack keeps a live unauthenticated shortener on 8080","claim":"best-effort teardown can fail, leaving an open POST/GET service on the host port","evidence":"section 4 teardown; docker-compose 8080 publish","predicted_consequence":"standing unauthenticated service until manual teardown","spec_anchor":"the-single-documented-command"},
+   {"severity":"observation","summary":"per-run random password is the right call","claim":"no secret committed or logged","evidence":"section 6","predicted_consequence":"not separately stated","spec_anchor":"how-behaviour"},
+   {"severity":"observation","summary":"container control injection-safe by construction","claim":"argument-vector execFileSync","evidence":"section 4","predicted_consequence":"not separately stated","spec_anchor":"how-behaviour"}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"},
+ {"lens":"methodology","outcome":"clear","objections":[
+   {"severity":"observation","summary":"no methodology signal available","claim":"no issue-critique supplied","evidence":"context","predicted_consequence":"non-gating","spec_anchor":""}
+ ],"model":"openai/deepseek/deepseek-v4-flash-0731"},
+ {"lens":"QA","outcome":"refuted","objections":[
+   {"severity":"major","summary":"60s budget measured from up -d return not the up invocation","claim":"pollHealth internal start excludes up -d duration; measurement understates the PRD budget","evidence":"section 4 procedure steps 3-5","predicted_consequence":"a stack breaching the PRD 60s from up passes the spec's narrower measurement","spec_anchor":"how-behaviour"},
+   {"severity":"minor","summary":"pollHealth connection-error classification under-specified for undici fetch","claim":"undici throws TypeError with code on err.cause, not err.code","evidence":"section 4 pollHealth","predicted_consequence":"first ECONNREFUSED re-thrown, before hook fails on a healthy stack","spec_anchor":"how-behaviour"},
+   {"severity":"observation","summary":"percent-encoded byte-exactness depends on writing the literal encoded string","claim":"a decoded Unicode literal would not round-trip byte-exact","evidence":"section 5","predicted_consequence":"not separately stated","spec_anchor":"scenarios-born-verifiable-main-objectives"}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"}
+]

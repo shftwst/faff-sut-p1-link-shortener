@@ -1,0 +1,16 @@
+[
+ {"lens":"architectural","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"major","summary":"claims TTL query-only but insists migration+backfill","claim":"re-litigates additive read predicate","evidence":"spec §2/§3/§5","predicted_consequence":"disputed"},
+   {"severity":"minor","summary":"60s budget wrong quantity","claim":"healthcheck ceiling vs time-to-first-200","evidence":"spec §4","predicted_consequence":"disputed"}]},
+ {"lens":"infosec","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"minor","summary":"node-pg-migrate may echo DATABASE_URL to log","claim":"password-bearing url in migrate output","evidence":"spec §5","predicted_consequence":"secret in logs"}]},
+ {"lens":"methodology","outcome":"clear","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4","objections":[]},
+ {"lens":"QA","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"major","summary":"ttl_seconds:1 scenario asserts inverse of ratified goal","claim":"302-after-ttl contradicts PRD TTL criterion","evidence":"spec §6","predicted_consequence":"scenario conflicts with PRD"},
+   {"severity":"major","summary":"byte-for-byte no oracle for non-ASCII/percent-encoded","claim":"non-ASCII round-trip unverified","evidence":"spec §6","predicted_consequence":"disputed"},
+   {"severity":"minor","summary":"2048 boundary has no scenario at boundary","claim":"boundary untested","evidence":"spec §6","predicted_consequence":"off-by-one unverified"},
+   {"severity":"minor","summary":"500 internal structured shape not exercised","claim":"internal path no scenario","evidence":"spec §6","predicted_consequence":"500 shape unverified"}]}
+]

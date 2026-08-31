@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "run_id": "run-20260831-040435-lights-out",
+  "issue": "gk-20260831-k9tw8p",
+  "verified_at": "2026-08-31T06:55:15.159Z",
+  "merge_state_at_verification": "pre-merge",
+  "classification": "clean",
+  "paths": [],
+  "detail": "digest-verified — no diffs against the held manifest"
+}

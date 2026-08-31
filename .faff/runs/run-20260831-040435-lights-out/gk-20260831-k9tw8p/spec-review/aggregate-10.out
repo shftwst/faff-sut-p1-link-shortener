@@ -1,0 +1,3 @@
+```faff-contract:spec-review-verdict
+{"verdict":"reject-approach","objections":[{"lens":"architectural","severity":"major","claim":"deferred project cannot ship without ALTER","evidence":"spec §2/§3","predicted_consequence":"disputed; spec specifies a WHERE-only change"},{"lens":"architectural","severity":"minor","claim":"restart loop","evidence":"spec §4","predicted_consequence":"disputed"},{"lens":"infosec","severity":"minor","claim":"rate limit is auth-non-goal territory","evidence":"ratified non-goal","predicted_consequence":"bounded by body/url caps + no host port"},{"lens":"QA","severity":"minor","claim":"minor doc reference","evidence":"spec §9","predicted_consequence":"trivial"}]}
+```

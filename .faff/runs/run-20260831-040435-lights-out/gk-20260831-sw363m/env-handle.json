@@ -1,0 +1,15 @@
+{
+  "status": "ready",
+  "endpoint": "http://127.0.0.1:8080",
+  "endpoints": { "api": "http://127.0.0.1:8080" },
+  "health_checks": [
+    { "name": "healthz", "path": "/healthz", "expected_status": 200 }
+  ],
+  "teardown_ref": "docker compose -p link-shortener-holdout-sw363m down -v",
+  "provisioned_at": "2026-08-31T15:58:31Z",
+  "provisioner": "faffter-noon-env-compose",
+  "containers": {
+    "api": "link-shortener-holdout-sw363m-api-1",
+    "db": "link-shortener-holdout-sw363m-db-1"
+  }
+}

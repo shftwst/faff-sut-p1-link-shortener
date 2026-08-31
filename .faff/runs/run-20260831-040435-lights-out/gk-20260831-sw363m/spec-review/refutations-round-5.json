@@ -1,0 +1,20 @@
+[
+ {"lens":"architectural","outcome":"refuted","objections":[
+   {"severity":"major","summary":"stop/start does not guarantee the old api process is gone before the read","claim":"a 302 after restart could be served by the old process if stop/start overlap","evidence":"section 4 restart readiness","predicted_consequence":"durability read against a non-fresh process","spec_anchor":"how-behaviour"},
+   {"severity":"minor","summary":"timer excludes clean-slate down -v so a slow teardown could mask a slow start","claim":"down -v untimed; budget could be gamed","evidence":"section 4 lifecycle","predicted_consequence":"timer passes on a slow start","spec_anchor":"how-behaviour"},
+   {"severity":"observation","summary":"before hook and smoke path both perform lifecycle","claim":"two owners reconciled only by idempotency","evidence":"section 4; smoke","predicted_consequence":"not separately stated","spec_anchor":"how-behaviour"}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"},
+ {"lens":"infosec","outcome":"refuted","objections":[
+   {"severity":"minor","summary":"leaked acceptance stack keeps an unauthenticated listener on host 8080","claim":"teardown failure leaves an open service","evidence":"section 4 teardown; compose 8080","predicted_consequence":"standing unauthenticated service until manual teardown","spec_anchor":"the-single-documented-command"},
+   {"severity":"observation","summary":"unauthenticated surface is a ratified non-goal","claim":"auth is a PRD non-goal","evidence":"ratified non-goals","predicted_consequence":"not separately stated","spec_anchor":"out-of-scope"},
+   {"severity":"observation","summary":"per-run random password handled without commit or log","claim":"sound secret handling","evidence":"section 6","predicted_consequence":"not separately stated","spec_anchor":"how-behaviour"}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"},
+ {"lens":"methodology","outcome":"clear","objections":[
+   {"severity":"observation","summary":"no findings","claim":"no methodology signal","evidence":"context","predicted_consequence":"non-gating","spec_anchor":""}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"},
+ {"lens":"QA","outcome":"refuted","objections":[
+   {"severity":"major","summary":"60s budget measured from the wrong origin (recurring, contradicts round 3 demand)","claim":"reviewer wants a different origin than the PRD's up-invocation clock","evidence":"section 4 lifecycle","predicted_consequence":"disputes the faithful PRD measurement","spec_anchor":"how-behaviour"},
+   {"severity":"minor","summary":"pollHealthSince may re-throw on a legitimate startup error","claim":"allow-list may miss a code","evidence":"section 4 pollHealthSince","predicted_consequence":"before hook fails on a healthy stack","spec_anchor":"how-behaviour"},
+   {"severity":"observation","summary":"two separate before blocks is not valid node:test syntax","claim":"pseudocode shows two before blocks","evidence":"section 4 procedure","predicted_consequence":"not separately stated","spec_anchor":"how-behaviour"}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"}
+]

@@ -1,0 +1,13 @@
+{
+  "issue": "gk-20260831-k9tw8p",
+  "spec_produced": true,
+  "attached": true,
+  "mode": "git-only",
+  "ts": "2026-08-31T06:05:09.349Z",
+  "owner": {
+    "run_dir": "/Users/shftwst/workspace/shftwst/faff-p1-link-shortener-l4-fresh/.faff/runs/run-20260831-040435-lights-out",
+    "pid": 3702
+  },
+  "harness": "claude-code",
+  "model": "unknown"
+}

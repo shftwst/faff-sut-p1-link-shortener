@@ -1,0 +1,13 @@
+[
+ {"lens":"architectural","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"major","summary":"TTL extension needs schema migration (re-litigated; contradicts r8 observation)","claim":"deferred project cannot ship without ALTER","evidence":"spec §2/§3","predicted_consequence":"disputed; spec specifies a WHERE-only change"},
+   {"severity":"minor","summary":"restart masks boot migration failure; 60s no headroom","claim":"restart loop","evidence":"spec §4","predicted_consequence":"disputed"}]},
+ {"lens":"infosec","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"minor","summary":"unbounded mint rate on anonymous endpoint","claim":"rate limit is auth-non-goal territory","evidence":"ratified non-goal","predicted_consequence":"bounded by body/url caps + no host port"}]},
+ {"lens":"methodology","outcome":"clear","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4","objections":[]},
+ {"lens":"QA","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"minor","summary":"DONE cites a scenario number for ttl acceptance","claim":"minor doc reference","evidence":"spec §9","predicted_consequence":"trivial"}]}
+]

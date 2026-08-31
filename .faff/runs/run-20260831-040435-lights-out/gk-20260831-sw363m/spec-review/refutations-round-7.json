@@ -1,0 +1,22 @@
+[
+ {"lens":"architectural","outcome":"refuted","objections":[
+   {"severity":"major","summary":"before hook and wrapper are two sources of truth for POSTGRES_PASSWORD","claim":"credential set in two places (misread: wrapper is sole setter)","evidence":"section 4","predicted_consequence":"potential drift","spec_anchor":"how-behaviour"},
+   {"severity":"minor","summary":"pollHealthSince omits EAI_AGAIN (DNS timeout)","claim":"fetch can throw EAI_AGAIN before compose DNS resolves db","evidence":"section 4 pollHealthSince","predicted_consequence":"before hook fails on a healthy stack","spec_anchor":"how-behaviour"},
+   {"severity":"observation","summary":"single-file constraint not mechanically enforced","claim":"no mechanism prevents a future split","evidence":"section 4","predicted_consequence":"not separately stated","spec_anchor":"how-behaviour"},
+   {"severity":"observation","summary":"RUNBOOK referenced by scenario-8 oracle not in supplied context","claim":"RUNBOOK not shown","evidence":"section 4","predicted_consequence":"not separately stated","spec_anchor":"how-behaviour"}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"},
+ {"lens":"infosec","outcome":"refuted","objections":[
+   {"severity":"minor","summary":"down -v blast radius pinned by one exported var, not per call","claim":"COMPOSE_PROJECT_NAME env not repeated per compose call","evidence":"section 4","predicted_consequence":"an unset env would widen blast radius","spec_anchor":"the-single-documented-command"},
+   {"severity":"observation","summary":"unauthenticated exposure is a ratified non-goal","claim":"auth is non-goal","evidence":"ratified","predicted_consequence":"not separately stated","spec_anchor":"out-of-scope"},
+   {"severity":"observation","summary":"per-run random password handled without leak","claim":"sound","evidence":"section 6","predicted_consequence":"not separately stated","spec_anchor":"how-behaviour"}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"},
+ {"lens":"methodology","outcome":"refuted","objections":[
+   {"severity":"minor","summary":"host Docker dependency parked in an assumption, not drawn as a gate","claim":"Docker dep is an assumption","evidence":"section 7 assumes","predicted_consequence":"a missing Docker fails late","spec_anchor":"open-questions-and-assumptions"},
+   {"severity":"observation","summary":"right-sizing rationale is why the two epics must not split","claim":"absorption justified","evidence":"methodology critique","predicted_consequence":"non-gating","spec_anchor":""}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"},
+ {"lens":"QA","outcome":"refuted","objections":[
+   {"severity":"major","summary":"scenario 7 oracle is a tautology; 60s budget never independently verified","claim":"before-hook gate and scenario 7 share the measurement","evidence":"section 4","predicted_consequence":"a measurement bug is invisible to both","spec_anchor":"scenarios-born-verifiable-main-objectives"},
+   {"severity":"minor","summary":"no scenario/DoD verifies test:acceptance isolation from the unit glob","claim":"glob isolation unasserted","evidence":"DoD","predicted_consequence":"a future glob change could pull acceptance into npm test","spec_anchor":"done-definition-of-done"},
+   {"severity":"observation","summary":"imports-nothing-from-src verifiable only by inspection","claim":"no runtime scenario","evidence":"DoD From WHY","predicted_consequence":"not separately stated","spec_anchor":"done-definition-of-done"}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"}
+]

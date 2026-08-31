@@ -1,0 +1,15 @@
+[
+ {"lens":"architectural","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"major","summary":"no restart policy; api boot-exit leaves healthz permanently down","claim":"api has no restart: key; boot-retry window omitted from budget","evidence":"spec §4/§5","predicted_consequence":"a boot-time exit never recovers to 200"},
+   {"severity":"minor","summary":"TTL extension quietly redefines ttl_seconds meaning","claim":"ttl_seconds semantics not defined upfront","evidence":"spec §2/§3","predicted_consequence":"later project reinterprets the field"}]},
+ {"lens":"infosec","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"minor","summary":"unauthenticated unbounded minting DoS, no rate limit","claim":"no rate limit or capacity bound on public POST","evidence":"spec §5","predicted_consequence":"table/disk exhaustion"}]},
+ {"lens":"methodology","outcome":"clear","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4","objections":[]},
+ {"lens":"QA","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"major","summary":"ttl_seconds stored has no deciding HTTP observation","claim":"oracle only proves acceptance not storage","evidence":"spec §9","predicted_consequence":"NULL storage passes all scenarios"},
+   {"severity":"minor","summary":"not-consulted-on-read is a negative claim with no HTTP oracle","claim":"no exchange proves non-enforcement","evidence":"spec §9","predicted_consequence":"unverifiable this increment"},
+   {"severity":"minor","summary":"boot/negative-safety claims name no observation","claim":"DATABASE_URL-unset exit has no oracle","evidence":"spec §9","predicted_consequence":"unverifiable via HTTP"}]}
+]

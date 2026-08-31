@@ -1,0 +1,12 @@
+[
+ {"lens":"architectural","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[{"severity":"minor","summary":"TTL query-only claim disputed as migration","claim":"re-litigates additive predicate (now minor)","evidence":"spec §2/§3","predicted_consequence":"disputed"}]},
+ {"lens":"infosec","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[{"severity":"minor","summary":"migration secret-passing underspecified; process-listing leak","claim":"natural impl leaks password in ps","evidence":"spec §5","predicted_consequence":"secret in process listing"}]},
+ {"lens":"methodology","outcome":"clear","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4","objections":[]},
+ {"lens":"QA","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"major","summary":"byte-for-byte oracle undefined for non-ASCII scenario (hallucinated: no such scenario exists)","claim":"refuter references a non-ASCII resolve scenario not in spec","evidence":"spec §6","predicted_consequence":"disputed/hallucinated"},
+   {"severity":"major","summary":"2048 boundary no scenario (hallucinated: 2049 holdout exists)","claim":"refuter overlooks the 2049 holdout scenario","evidence":"spec §6","predicted_consequence":"disputed/hallucinated"},
+   {"severity":"minor","summary":"ttl_invalid four shapes no scenario","claim":"ttl_invalid only an assertion line","evidence":"spec §6","predicted_consequence":"ttl_invalid untested"}]}
+]

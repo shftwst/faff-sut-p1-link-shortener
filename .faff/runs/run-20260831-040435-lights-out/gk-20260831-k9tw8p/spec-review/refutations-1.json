@@ -1,0 +1,23 @@
+[
+ {"lens":"architectural","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+    {"severity":"major","summary":"DONE gate does not verify the TTL extension point","claim":"DONE certifies a build without checking expires_at predicate reachability","evidence":"spec §2/§9","predicted_consequence":"TTL project 'additive' claim unverified until 3rd project"},
+    {"severity":"minor","summary":"60s healthz budget has no worst-case fallback","claim":"db warmup can eat api healthcheck budget","evidence":"spec §4/§5","predicted_consequence":"healthz may miss 60s on slow host"}
+  ]},
+ {"lens":"infosec","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+    {"severity":"major","summary":"raw URL stored/echoed into Location — response-splitting gap","claim":"validation parses URL but raw bytes are stored and written to Location","evidence":"spec §3/§5","predicted_consequence":"CRLF header injection into 302 Location"}
+  ]},
+ {"lens":"methodology","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+    {"severity":"major","summary":"slice is a four-epic merge, not one increment","claim":"four independently-shippable deliverables bundled","evidence":"spec methodology critique","predicted_consequence":"defect in one leg forces re-slice"},
+    {"severity":"minor","summary":"acceptance suite deferred so success metric unverifiable at ship","claim":"PRD 'suite passes' metric unmet at this boundary","evidence":"spec §2/§9","predicted_consequence":"done rests on manual smoke + holdout"}
+  ]},
+ {"lens":"QA","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+    {"severity":"critical","summary":"ratified goal TTL-honoured has no scenario or DONE","claim":"expired code still 302s; no TTL scenario","evidence":"spec §2/§5/§6/§9; ratified goal","predicted_consequence":"evaluator TTL criterion observes 302 not 404"},
+    {"severity":"major","summary":"ratified goal 'test suite passes' has no scenario/DONE","claim":"no scenario asserts tests exist/pass","evidence":"spec §2/§6/§9","predicted_consequence":"ratified goal unmet, invisible to spec"},
+    {"severity":"minor","summary":"no scenario for 400 code_malformed","claim":"400/404 distinction unverified","evidence":"spec §3/§5/§9","predicted_consequence":"build returning 404 for malformed passes"},
+    {"severity":"minor","summary":"no scenario for 400 url_not_absolute_http","claim":"scheme validation path untested","evidence":"spec §3/§5/§9","predicted_consequence":"non-http(s) target stored, passes scenarios"}
+  ]}
+]

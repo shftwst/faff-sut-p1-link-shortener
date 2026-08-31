@@ -1,0 +1,25 @@
+## Adversarial findings — openai/unsloth/Qwen3.8-27B-NVFP4 (chain[0], host: config)
+
+
+
+## Refutation — infosec
+
+### minor: Committed, guessable datastore credentials in the compose contract
+- claim: The architecture contract hardcodes the Postgres superuser-equivalent credentials (`POSTGRES_USER: linkshortener`, `POSTGRES_PASSWORD: linkshortener`) and embeds them in a connection string (`DATABASE_URL: postgres://linkshortener:linkshortener@db:5432/linkshortener`) that the spec directs be written into the generated, committed compose file. The password equals the username and the database name — a trivially guessable, non-rotatable secret persisted in the repo. The spec's own "production-shaped" framing (env-config, real datastore) makes this a secrets-handling gap rather than a throwaway dev convenience: the same `DATABASE_URL` is the single authority the api and migration step both read, so anyone who can read the compose file (or the api's environment) holds full write access to the store.
+- evidence: §4 Deployment topology — `service: db` environment block and `service: api` `DATABASE_URL: postgres://linkshortener:linkshortener@db:5432/linkshortener`; §9 "The generated compose file ... wires `DATABASE_URL` to the `db` service."
+- predicted_consequence: The datastore credential is a committed, guessable string; if the `db` service is ever exposed to the host or another network (a later port-publish or network change), the attacker authenticates with the in-repo password and reads/writes every stored link. Blast radius is contained today only by the spec's "no host port needs publishing" line, which is a single, easily-reversed decision.
+
+### observation: Unauthenticated, unbounded writes — no rate limit, no URL length cap, no row cap
+- claim: `POST /shorten` is public (auth is a ratified non-goal) and the spec imposes no rate limit, no maximum `url` length (`url: Text` is unbounded), and no cap on total rows. An unauthenticated client can loop `POST /shorten` to fill the Postgres table and exhaust disk, or store very large URLs, degrading or halting the service. This is a resource-exhaustion / availability vector, not a data-loss or fail-open path.
+- evidence: §3 `url: Text` (no length bound); §5 mint procedure (no throttling or size check beyond scheme/control-char validation); ratified non-goal "Authentication and authorization."
+- predicted_consequence: Sustained unauthenticated writes can exhaust the datastore and take the service down (availability loss). Noted as advisory because auth/rate-limiting are outside the ratified scope and this is an MVP increment; the spec should at least state a body/URL size bound so the failure mode is bounded.
+
+### observation: Open redirect is inherent to the ratified goal; scheme restriction is the delivered mitigation
+- claim: The service mints a short code that 302-redirects to a caller-chosen absolute URL, so a short code can disguise a malicious `http(s)` destination (classic open-redirect / link-spoofing). The spec's implementation bound — accepting only `http`/`https` and rejecting `javascript:`, `data:`, `file:`, and relative URLs — is the reasonable mitigation and is correctly specified. Objecting to the open-redirect capability itself contests the ratified goal ("mints a code for an absolute URL and redirects that code to the URL"), so it is recorded as settled; the implementation of that goal (scheme allow-list, byte-for-byte echo, control-char rejection) is sound and raises no separate defect.
+- evidence: Ratified goal "A running service that mints a code for an absolute URL and redirects that code to the URL"; §5 edge cases ("Only `http`/`https` absolute URLs are accepted"); §7 "How is the stored URL kept safe to echo."
+- predicted_consequence: not separately stated — the open-redirect surface is the product by design and the spec's scheme restriction is the appropriate control; no implementation flaw found.
+
+### observation: Header-injection defense is correctly specified (no defect)
+- claim: The one input that reaches a response header is the stored `url` echoed into `Location`. The spec rejects any `url` containing an ASCII control character (U+0000–U+001F, U+007F, which includes CR/LF) at mint, stores the raw validated bytes, and echoes them byte-for-byte. Because CR/LF are the only characters that can split or inject an HTTP header, and no stored URL can contain them, the `Location` header cannot be injected. The control-char check operates on the same JSON-decoded string that is stored, so validation and output share one representation. This is a genuine, correctly-specified control; raised only to confirm the CRLF-injection path is closed, not as a defect.
+- evidence: §1 design principles ("a URL whose raw bytes contain any ASCII control character ... is rejected at mint"); §5 mint step 3 and edge cases; §7 "How is the stored URL kept safe to echo into the `Location` header byte-for-byte."
+- predicted_consequence: not separately stated — the response-splitting path is closed by the mint-time control-character rejection.

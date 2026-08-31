@@ -1,0 +1,20 @@
+[
+ {"lens":"architectural","outcome":"refuted","objections":[
+   {"severity":"critical","summary":"scenarios 1-6 race the cold start; only scenario 7 gates readiness","claim":"nothing gates non-healthz scenarios on a readiness poll","evidence":"section 4 lifecycle; scenario order","predicted_consequence":"first POST races ECONNREFUSED/500 non-deterministically","spec_anchor":"4-how-behaviour"},
+   {"severity":"major","summary":"60s budget measured from t0 in before hook, not the healthz test's poll","claim":"timing seam unclear between before-hook and scenario 7","evidence":"section 4 procedure","predicted_consequence":"timing measured in the wrong place","spec_anchor":"4-how-behaviour"},
+   {"severity":"minor","summary":"pollHealth catch-all swallows non-connectivity failures","claim":"broad catch masks a broken api as still starting","evidence":"section 4 pollHealth","predicted_consequence":"a real api fault reads as a timeout","spec_anchor":"4-how-behaviour"}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"},
+ {"lens":"infosec","outcome":"refuted","objections":[
+   {"severity":"minor","summary":"down -v targets the default compose project, not an isolated one","claim":"unpinned project name means down -v could hit a developer's stack","evidence":"section 4 container control","predicted_consequence":"a co-located compose project could be torn down","spec_anchor":"how-behaviour"},
+   {"severity":"observation","summary":"per-run random password is sound","claim":"no secret reaches a log/cmdline/committed file","evidence":"section 6 password decision","predicted_consequence":"not separately stated","spec_anchor":"how-behaviour"}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"},
+ {"lens":"methodology","outcome":"clear","objections":[
+   {"severity":"observation","summary":"two-epic absorption justified but harness unshippable alone","claim":"absorption is correct per always-ships-together","evidence":"methodology critique","predicted_consequence":"non-gating","spec_anchor":""}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"},
+ {"lens":"QA","outcome":"refuted","objections":[
+   {"severity":"major","summary":"single documented command never pinned to a concrete package.json string","claim":"the exact script value and that the wrapper is on the path are unstated","evidence":"scenario 8; DoD; acceptance_sh","predicted_consequence":"a build bypassing the wrapper passes every AC","spec_anchor":"done-definition-of-done"},
+   {"severity":"major","summary":"restart-survival (AC6) is the sole durability proof and is a holdout","claim":"durability stated only by a holdout; non-holdout suite passes without proving it","evidence":"scenario 6 holdout; ratified durability goal","predicted_consequence":"durability goal unproven while gate exits zero","spec_anchor":"scenarios-born-verifiable-main-objectives"},
+   {"severity":"minor","summary":"ACCEPTANCE_BASE_URL is a DoD item with no scenario","claim":"a build ignoring the override still passes","evidence":"DoD From WHAT","predicted_consequence":"env override untested","spec_anchor":"done-definition-of-done"},
+   {"severity":"observation","summary":"'eight acceptance criteria' framing undercounts the scenario set","claim":"percent-encoded is an extra scenario","evidence":"section 5","predicted_consequence":"not separately stated","spec_anchor":"scenarios-born-verifiable-main-objectives"}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"}
+]

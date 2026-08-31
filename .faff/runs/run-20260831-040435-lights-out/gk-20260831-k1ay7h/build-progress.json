@@ -1,0 +1,10 @@
+{
+  "issue": "gk-20260831-k1ay7h",
+  "build": {
+    "status": "complete",
+    "diff_hash": "58c5b99cb7db03f0c4dfeea2ea4cc16fcb3a74e6bee6ef6a74db51916298f2fa",
+    "branch": "gk-20260831-k1ay7h-ttl-expiry",
+    "pushed_at": "2026-08-31T07:21:40.228Z"
+  },
+  "updated_at": "2026-08-31T07:21:40.228Z"
+}

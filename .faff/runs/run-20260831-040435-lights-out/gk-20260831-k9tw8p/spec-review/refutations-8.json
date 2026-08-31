@@ -1,0 +1,12 @@
+[
+ {"lens":"architectural","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"major","summary":"compose healthcheck cannot observe api failure mode; 60s unenforced","claim":"budget re-litigated","evidence":"spec §4","predicted_consequence":"disputed"},
+   {"severity":"minor","summary":"depends_on service_healthy + finite db retries silent deadlock","claim":"db retry exhaustion never releases api","evidence":"spec §4","predicted_consequence":"api never starts if db fails"}]},
+ {"lens":"infosec","outcome":"clear","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4","objections":[]},
+ {"lens":"methodology","outcome":"clear","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4","objections":[]},
+ {"lens":"QA","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"major","summary":"suite-passes ratified goal has no oracle this increment","claim":"deferred acceptance suite (goal-as-goal)","evidence":"spec §2; ratified goal 5","predicted_consequence":"disputed/deferred"},
+   {"severity":"minor","summary":"ttl_seconds stored verbatim no oracle; extension does not read back","claim":"build-time item","evidence":"spec §9","predicted_consequence":"disputed"}]}
+]

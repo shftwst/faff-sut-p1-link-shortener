@@ -1,0 +1,104 @@
+{
+  "standing_objections": [
+    {
+      "lens": "architectural",
+      "severity": "major",
+      "claim": "deferred project cannot ship without ALTER",
+      "evidence": "spec §2/§3",
+      "predicted_consequence": "disputed; spec specifies a WHERE-only change"
+    },
+    {
+      "lens": "architectural",
+      "severity": "minor",
+      "claim": "restart loop",
+      "evidence": "spec §4",
+      "predicted_consequence": "disputed"
+    },
+    {
+      "lens": "infosec",
+      "severity": "minor",
+      "claim": "rate limit is auth-non-goal territory",
+      "evidence": "ratified non-goal",
+      "predicted_consequence": "bounded by body/url caps + no host port"
+    },
+    {
+      "lens": "QA",
+      "severity": "minor",
+      "claim": "minor doc reference",
+      "evidence": "spec §9",
+      "predicted_consequence": "trivial"
+    }
+  ],
+  "convergence": {
+    "converging": false,
+    "totals": [
+      9,
+      7,
+      4,
+      6,
+      6,
+      7,
+      5,
+      4,
+      6,
+      4
+    ],
+    "blocker_counts": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "strictly_decreasing": false,
+    "blocker_free_latest": true,
+    "no_churn": false,
+    "new_lenses_by_step": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [
+        "infosec"
+      ],
+      []
+    ],
+    "reason": "not strictly decreasing at step 3 (totals 4→6)"
+  },
+  "churn": {
+    "churn": false,
+    "prev_lenses": [
+      "QA",
+      "architectural",
+      "infosec"
+    ],
+    "curr_lenses": [
+      "QA",
+      "architectural",
+      "infosec"
+    ],
+    "new_lenses": [],
+    "reason": "objecting lens-set held steady or shrank since round 9"
+  },
+  "blocker_free_latest": true,
+  "infosec_major_free_latest": true,
+  "calibration": {
+    "backend": "openai|unsloth/Qwen3.8-27B-NVFP4|https://spark.longhair-escalator.ts.net/qwen-3-8/v1",
+    "flagged": false,
+    "reviewed": 1,
+    "block_rate": 1,
+    "overturn_rate": 0,
+    "cleared": "unknown"
+  },
+  "rounds_run": 10,
+  "appetite_cap": 10,
+  "level": "L4"
+}

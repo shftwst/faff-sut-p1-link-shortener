@@ -1,0 +1,24 @@
+## Adversarial findings — openai/unsloth/Qwen3.8-27B-NVFP4 (chain[0], host: config)
+
+
+## Refutation — QA
+
+### major: The restart-survival AC is not born-verifiable — it depends on an unobservable internal invariant
+- claim: The spec's central P0 acceptance criterion — "a code minted before an api container restart still resolves (302) after the restart, proving Postgres, not process memory, holds the mapping" — cannot be decided by any HTTP exchange, because the observable outcome (302 after restart) is identical whether the mapping lives in Postgres or in a warm in-process cache. The spec itself names this exact trap as a failure mode ("the test passes for the wrong reason") yet ships no oracle that distinguishes the two.
+- evidence: DONE "From WHY" item 1; Scenario 6 ("resolve after api restart"); the HOW failure-mode entry "the api caches the code-to-URL mapping in process memory … the test passes for the wrong reason"; the design principle "The datastore is the only source of truth … any design that caches the authoritative mapping in the process is rejected."
+- predicted_consequence: A build that satisfies every named HTTP scenario — including Scenario 6 — can still violate the spec's own hard constraint (no in-process authoritative cache). The evaluator runs Scenario 6, sees 302, and marks the AC passed, while the datastore is never actually proven to be the source of truth. The PRD's ratified goal "Codes survive an api container restart, proving the datastore is real rather than in-memory" is thereby unverifiable end-to-end: the word "proving" has no oracle. The spec's own mitigation ("the resolve path always reads Postgres") is a code-review invariant with no HTTP signal, so done cannot be decided for the restart AC from the outside.
+
+### minor: "No expires_at column" is asserted in DONE but has no oracle in this increment
+- claim: The DONE item "The `links` table matches the defined schema (… no expires_at column)" is a born-verifiable-shaped claim (a concrete, checkable schema fact) but the spec provides no scenario, query, or inspection step in this increment that decides it; it is only implicitly "build-time" and is not marked as such, unlike the other internal-state items.
+- evidence: DONE "From WHAT" item 1 (the schema line, which carries no "(build-time)" marker); the Stored-type block ("there is no `expires_at` column"); the DONE intro's claim that build-time items are "marked '(build-time)'".
+- predicted_consequence: A build that adds an `expires_at` column (e.g. to pre-wire the TTL project) would still pass every HTTP scenario in this increment, and nothing in this increment's definition of done would flag it. The schema-match criterion is therefore not decidable by the increment's own verification path; it is only decidable by a human diffing the migration SQL against the spec, which the spec does not name as the oracle.
+
+### observation: TTL enforcement and the automated suite are ratified PRD goals deferred to later projects
+- claim: Two ratified goals — "An optional time-to-live is honoured: an expired code stops resolving" and "An automated test suite covers every acceptance scenario below and passes" — are not delivered by this increment; the spec defers both to the roadmap's later projects.
+- evidence: Ratified goals (PRD `link-shortener`); spec §1 Increment boundary ("The TTL-expiry and suite-passes PRD goals are delivered by those later projects, not by this one. This boundary is a settled sequencing decision, not an omission"); roadmap projects "Time-to-live expiry" and "Acceptance suite and durability proof", each with a blocked-by edge on this project.
+- predicted_consequence: Not separately stated. This is a settled sequencing decision grounded in the committed roadmap, not a verifiability defect in this increment. Recorded per the ratified-scope deferral clause; the implementation of those goals in their own increments remains open to full-severity critique there.
+
+### observation: The 500 `internal` error path is named in the contract but has no scenario
+- claim: The structured-error contract lists `internal` as a valid `error.code`, and the mint/resolve procedures specify 500 `internal` on database failure, but no scenario exercises it and the spec concedes it "cannot be provoked deterministically over HTTP without faulting the datastore."
+- evidence: §3 structured-error shape (lists `internal`); §5 mint procedure step 5 ("500 { error.code: 'internal' }") and resolve edge case ("Database unavailable mid-request: 500 `internal`"); DONE "From WHAT" item on the structured error shape ("the 500 `internal` path is build-time, since it cannot be provoked deterministically over HTTP").
+- predicted_consequence: Not separately stated. The spec explicitly assigns this path to code review of the error hook, so it is a declared build-time invariant rather than an unacknowledged gap. Advisory only.

@@ -1,0 +1,14 @@
+{
+  "issue": "gk-20260831-k9tw8p",
+  "phase1": {
+    "status": "done",
+    "verdict": "pass",
+    "diff_hash": "b6817f6ce369cbdc401a00628789c63ffb1a34135d94b4ad0892a871e3116c85"
+  },
+  "phase2": {
+    "status": "complete",
+    "attempts": 0,
+    "findings_ref": "/Users/shftwst/workspace/shftwst/faff-p1-link-shortener-l4-fresh/.faff/runs/run-20260831-040435-lights-out/gk-20260831-k9tw8p/adversarial-findings.md"
+  },
+  "updated_at": "2026-08-31T06:45:23.164Z"
+}

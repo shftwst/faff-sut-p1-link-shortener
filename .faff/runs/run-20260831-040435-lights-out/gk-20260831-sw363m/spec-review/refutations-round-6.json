@@ -1,0 +1,21 @@
+[
+ {"lens":"architectural","outcome":"refuted","objections":[
+   {"severity":"minor","summary":"restart policy reasoning rests on a false SIGTERM exit-status claim","claim":"SIGTERM to node is not exit 0 unless handled","evidence":"section 4 restart readiness","predicted_consequence":"justification factually wrong","spec_anchor":"how-behaviour"},
+   {"severity":"minor","summary":"restart-policy exit-status reasoning","claim":"same nitpick","evidence":"section 4","predicted_consequence":"same","spec_anchor":"how-behaviour"},
+   {"severity":"minor","summary":"restart-policy justification rests on false exit-status claim","claim":"same nitpick","evidence":"section 4","predicted_consequence":"same","spec_anchor":"how-behaviour"}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"},
+ {"lens":"infosec","outcome":"refuted","objections":[
+   {"severity":"minor","summary":"leaked acceptance stack exposes an unauthenticated writer on all host interfaces","claim":"teardown failure leaves an open service","evidence":"section 4; compose 8080","predicted_consequence":"standing unauthenticated service until manual teardown","spec_anchor":"the-single-documented-command"},
+   {"severity":"observation","summary":"unauthenticated surface is a settled non-goal","claim":"auth is PRD non-goal","evidence":"ratified","predicted_consequence":"not separately stated","spec_anchor":"out-of-scope"},
+   {"severity":"observation","summary":"credential handling fail-safe and leak-checked","claim":"sound","evidence":"section 6","predicted_consequence":"not separately stated","spec_anchor":"how-behaviour"}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"},
+ {"lens":"methodology","outcome":"clear","objections":[
+   {"severity":"observation","summary":"no methodology signal available","claim":"no issue-critique","evidence":"context","predicted_consequence":"non-gating","spec_anchor":""}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"},
+ {"lens":"QA","outcome":"refuted","objections":[
+   {"severity":"major","summary":"scenario 7 is a tautology; cannot catch a t0-placement bug","claim":"before-hook gate and scenario 7 share healthElapsedMs","evidence":"section 4","predicted_consequence":"a t0 misplacement is invisible to both","spec_anchor":"scenarios-born-verifiable-main-objectives"},
+   {"severity":"major","summary":"scenario 8 verified only by a manual out-of-suite check","claim":"the gate cannot self-verify its own exit code","evidence":"scenario 8 oracle","predicted_consequence":"exit-code plumbing not covered by an in-suite assertion","spec_anchor":"scenarios-born-verifiable-main-objectives"},
+   {"severity":"minor","summary":"restart mechanism rationale factually wrong (SIGTERM exit code)","claim":"same as arch minor","evidence":"section 4","predicted_consequence":"justification wrong","spec_anchor":"how-behaviour"},
+   {"severity":"minor","summary":"pull vs pull db inconsistency between DoD and HOW","claim":"DoD said pull, HOW said pull db","evidence":"DoD; section 4","predicted_consequence":"ambiguous build instruction","spec_anchor":"done-definition-of-done"}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"}
+]

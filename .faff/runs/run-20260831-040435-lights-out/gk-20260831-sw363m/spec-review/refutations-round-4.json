@@ -1,0 +1,19 @@
+[
+ {"lens":"architectural","outcome":"refuted","objections":[
+   {"severity":"critical","summary":"60s budget measured from t0 before up -d includes compose orchestration time","claim":"measuring from the up invocation conflates compose orchestration with service startup","evidence":"section 4 steps 4-6; PRD criterion; compose healthcheck config","predicted_consequence":"false negative on slow compose; masks a service regression on fast compose","spec_anchor":"how-behaviour"},
+   {"severity":"major","summary":"docker compose pull can fail on the build-only api service","claim":"pull on a service with build: and no image: errors or no-ops depending on compose version","evidence":"section 4 step 2; docker-compose api build no image","predicted_consequence":"before hook throws before t0; non-zero gate on a healthy stack","spec_anchor":"how-behaviour"},
+   {"severity":"minor","summary":"stop/start does not prove the api process was replaced","claim":"same container stopped/started; process-replacement not asserted","evidence":"section 4 restart readiness","predicted_consequence":"durability could read a non-fresh process","spec_anchor":"how-behaviour"}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"},
+ {"lens":"infosec","outcome":"refuted","objections":[
+   {"severity":"minor","summary":"leaked acceptance stack is an unauthenticated host-reachable service","claim":"best-effort teardown can fail leaving an open service on 8080","evidence":"section 4 teardown; compose 8080","predicted_consequence":"standing unauthenticated service until manual teardown","spec_anchor":"the-single-documented-command"},
+   {"severity":"observation","summary":"per-run random password via openssl rand -hex 16","claim":"sound secret handling","evidence":"section 6","predicted_consequence":"not separately stated","spec_anchor":"how-behaviour"}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"},
+ {"lens":"methodology","outcome":"clear","objections":[
+   {"severity":"observation","summary":"no methodology signal available","claim":"no issue-critique supplied","evidence":"context","predicted_consequence":"non-gating","spec_anchor":""}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"},
+ {"lens":"QA","outcome":"refuted","objections":[
+   {"severity":"major","summary":"scenario 8 oracle is circular - wrapper exit-code asserted by the suite it gates","claim":"no independent in-suite oracle observes the wrapper exit status","evidence":"scenario 8; acceptance_sh steps 5-7","predicted_consequence":"a wrapper omitting exit rc passes all in-suite scenarios yet breaks the gate undetected","spec_anchor":"scenarios-born-verifiable-main-objectives"},
+   {"severity":"minor","summary":"pollHealthSince allow-list omits ECONNABORTED","claim":"a plausible startup-phase error is re-thrown, failing a healthy stack","evidence":"section 4 pollHealthSince","predicted_consequence":"before hook fails on a healthy stack","spec_anchor":"how-behaviour"},
+   {"severity":"observation","summary":"supplementary percent-encoded scenario is not a PRD AC","claim":"extra scenario beyond the eight","evidence":"section 5","predicted_consequence":"not separately stated","spec_anchor":"scenarios-born-verifiable-main-objectives"}
+ ],"model":"openai/unsloth/Qwen3.8-27B-NVFP4"}
+]

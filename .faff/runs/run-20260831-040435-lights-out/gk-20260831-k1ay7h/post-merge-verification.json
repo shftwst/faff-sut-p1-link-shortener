@@ -1,0 +1,10 @@
+{
+  "issue": "gk-20260831-k1ay7h",
+  "pr": 0,
+  "merge_sha": "8744c07af12505ddd2a2dab139d059c624f3daac",
+  "verdict": "unverified",
+  "basis": "npm run test errored: sh: 1: tsx: not found\n\n> link-shortener@1.0.0 test\n> tsx --test test/*.test.ts\n\n",
+  "command": "npm run test",
+  "discovered_scope_ref": null,
+  "checked_at": "2026-08-31T07:36:55.969Z"
+}

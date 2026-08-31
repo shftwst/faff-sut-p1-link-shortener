@@ -1,0 +1,13 @@
+```faff-contract:spec-judge-verdict
+{ "verdict": "accept",
+  "rationale": "The latest round is blocker-free and infosec-major-free; the objection set has plateaued into minors and taste-level majors while the refuter shows churn (a brand-new methodology lens appearing only at round 7) and a calibration profile (100% block rate, 50% overturn rate) consistent with a degenerate blocker. The standing architectural/QA majors restate constraints the spec already resolves explicitly — single-file serial lifecycle ownership, the out-of-suite oracle for the self-gating exit code (an inherent limitation correctly named, not a gap), and stop/start restart semantics — so the residue is not load-bearing.",
+  "downweighted": [
+    { "lens": "architectural", "severity": "major" },
+    { "lens": "architectural", "severity": "minor" },
+    { "lens": "infosec", "severity": "minor" },
+    { "lens": "methodology", "severity": "minor" },
+    { "lens": "QA", "severity": "major" },
+    { "lens": "QA", "severity": "minor" }
+  ],
+  "upheld": [] }
+```

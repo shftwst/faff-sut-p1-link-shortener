@@ -1,0 +1,8 @@
+{
+  "issue": "gk-20260831-h7u0vm",
+  "superseded_by": [
+    "gk-20260831-k1ay7h"
+  ],
+  "reason": "deliverable landed on main within the P2 TTL project build (merge 8744c07)",
+  "merge_sha": "8744c07af12505ddd2a2dab139d059c624f3daac"
+}

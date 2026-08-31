@@ -1,0 +1,3 @@
+```faff-contract:spec-review-verdict
+{"verdict":"revise","objections":[{"lens":"architectural","severity":"major","claim":"budget re-litigated","evidence":"spec §4","predicted_consequence":"disputed"},{"lens":"architectural","severity":"minor","claim":"db retry exhaustion never releases api","evidence":"spec §4","predicted_consequence":"api never starts if db fails"},{"lens":"QA","severity":"major","claim":"deferred acceptance suite (goal-as-goal)","evidence":"spec §2; ratified goal 5","predicted_consequence":"disputed/deferred"},{"lens":"QA","severity":"minor","claim":"build-time item","evidence":"spec §9","predicted_consequence":"disputed"}]}
+```

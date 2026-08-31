@@ -1,0 +1,15 @@
+[
+ {"lens":"architectural","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"major","summary":"TTL extension claimed additive but called a migration","claim":"read predicate framed as migration","evidence":"spec §2/§3","predicted_consequence":"later project migrates schema"},
+   {"severity":"minor","summary":"60s budget not bounded by stated sum","claim":"worst-case arithmetic disputed","evidence":"spec §4","predicted_consequence":"cold host may exceed"}]},
+ {"lens":"infosec","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"major","summary":"unauthenticated unbounded minting spam/phishing amplifier no rate limit","claim":"no quota/abuse control on public POST","evidence":"spec §5","predicted_consequence":"stored-redirect spam amplifier"},
+   {"severity":"minor","summary":"restart+boot-migrations fail-open durability risk","claim":"restart re-runs migrations","evidence":"spec §4/§5","predicted_consequence":"consistency risk"}]},
+ {"lens":"methodology","outcome":"clear","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4","objections":[]},
+ {"lens":"QA","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"major","summary":"60s healthz asserted but no scenario decides it","claim":"assertion not a GWT scenario","evidence":"spec §6","predicted_consequence":"budget unverified"},
+   {"severity":"minor","summary":"never-consulted-on-read no falsifying scenario","claim":"negative claim no oracle","evidence":"spec §9","predicted_consequence":"unverifiable"}]}
+]

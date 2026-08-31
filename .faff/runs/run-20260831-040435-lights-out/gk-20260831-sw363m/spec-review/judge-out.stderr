@@ -1,0 +1,2 @@
+budget: backend openai/z-ai/glm-5.3-flash: timeout 900s × ~6 worst-case (~5400s) >= per-backend budget 1350s (deadline 2700s / 2 backends) — retries/truncation may be cut short; lower this backend's timeout or raise --deadline
+budget: backend openai/z-ai/glm-5.2:free: timeout 900s × ~6 worst-case (~5400s) >= per-backend budget 1350s (deadline 2700s / 2 backends) — retries/truncation may be cut short; lower this backend's timeout or raise --deadline

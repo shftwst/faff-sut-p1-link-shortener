@@ -1,0 +1,11 @@
+{ "status": "ready",
+  "endpoint": "http://localhost:8080",
+  "endpoints": { "api": "http://localhost:8080", "db": "postgres://localhost:5432/linkshortener" },
+  "health_checks": [ { "name": "api", "path": "/healthz", "expected_status": 200 } ],
+  "readiness": { "all_checks_passing": true, "last_check_time": "2026-08-31T06:47:23Z" },
+  "teardown_ref": "faff-env-k9tw8p",
+  "teardown_cmd": "docker compose -p faff-env-k9tw8p down -v",
+  "credentials": { "db_user": "linkshortener", "db_name": "linkshortener" },
+  "provisioned_at": "2026-08-31T06:47:23Z",
+  "provisioner": "faffter-noon-env-compose",
+  "violations": [] }

@@ -1,0 +1,19 @@
+[
+ {"lens":"architectural","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"critical","summary":"deferral grounding (roadmap) not in supplied context","claim":"increment defers TTL/suite on strength of a roadmap file not in context","evidence":"spec §1; ratified-scope has no sequencing","predicted_consequence":"if evaluated vs full PRD, TTL criterion fails; deferral unverifiable"},
+   {"severity":"major","summary":"expires_at extension not additive — forces data migration","claim":"computing expires_at now without enforcement is a semantic migration later","evidence":"spec §2/§5","predicted_consequence":"TTL project first step is data-semantics migration"},
+   {"severity":"minor","summary":"60s health budget arithmetic wrong worst-case","claim":"18s db + 43s api window = 61s worst case","evidence":"spec §4/§5","predicted_consequence":"cold host can exceed 60s"}
+  ]},
+ {"lens":"infosec","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"minor","summary":"committed guessable datastore credentials in compose","claim":"password==username in committed DATABASE_URL","evidence":"spec §4/§9","predicted_consequence":"if db ever exposed, trivial auth"}
+  ]},
+ {"lens":"methodology","outcome":"clear","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4","objections":[]},
+ {"lens":"QA","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"major","summary":"stated 'six' exchanges but ships nine","claim":"count mismatch; scenarios 7-9 in-scope not redundant","evidence":"spec §1/§6","predicted_consequence":"reviewer counts six, skips 3 in-scope behaviours"},
+   {"severity":"major","summary":"test-suite deferral has no in-repo verifiable artifact","claim":"deferral rests on external roadmap not in context","evidence":"spec §1/§2; ratified goal 5","predicted_consequence":"cannot distinguish deferred from silently dropped"},
+   {"severity":"minor","summary":"expires_at computed/stored is a DONE item with no observable check","claim":"no scenario inspects expires_at","evidence":"spec DONE From WHAT","predicted_consequence":"NULL expires_at passes all scenarios"}
+  ]}
+]

@@ -1,0 +1,15 @@
+[
+ {"lens":"architectural","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"major","summary":"TTL extension not additive (re-litigated, contradicts r8 observation)","claim":"claims first TTL project rewrites rows","evidence":"spec §2/§3","predicted_consequence":"disputed/self-contradictory"},
+   {"severity":"minor","summary":"cold image pull not mitigated (explicitly excluded from budget)","claim":"image pull outside budget per spec","evidence":"spec §4","predicted_consequence":"disputed"}]},
+ {"lens":"infosec","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"major","summary":"unauthenticated unbounded write (re-escalated from r6-8 observation; ratified non-goal)","claim":"auth is a ratified non-goal","evidence":"ratified non-goal","predicted_consequence":"disputed/deferred"},
+   {"severity":"minor","summary":"restart:on-failure may mask persistent boot failure","claim":"restart burns budget","evidence":"spec §4","predicted_consequence":"disputed"}]},
+ {"lens":"methodology","outcome":"clear","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4","objections":[]},
+ {"lens":"QA","outcome":"refuted","kind":"infra-configured","model":"openai/unsloth/Qwen3.8-27B-NVFP4",
+  "objections":[
+   {"severity":"major","summary":"restart-survival AC not born-verifiable (misread: it is a plain HTTP exchange)","claim":"claims dependent on unobservable invariant","evidence":"spec §6","predicted_consequence":"disputed/misread"},
+   {"severity":"minor","summary":"no expires_at column asserted no oracle","claim":"negative schema claim","evidence":"spec §9","predicted_consequence":"disputed"}]}
+]

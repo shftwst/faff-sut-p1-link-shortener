@@ -1,0 +1,11 @@
+```faff-contract:spec-judge-verdict
+{ "verdict": "accept",
+  "rationale": "All four standing objections fail to be load-bearing. The architectural 'major' (deferred project cannot ship without ALTER) misreads the spec: §2 and §3 explicitly state the TTL project's change is a WHERE-only clause over already-stored columns (created_at, ttl_seconds), with no ALTER TABLE, new column, or backfill — the spec's own mechanics contradict the claim. The architectural 'minor' (restart loop) is addressed head-on in §4: depends_on service_healthy, bounded boot retry, and restart: on-failure are the stated mitigations with a reasoned 60s budget, so the objection contests a handled failure mode, not an unhandled one. The infosec 'minor' (rate limit is auth-non-goal territory) restates a ratified PRD non-goal; the spec bounds the abuse surface (16 KB body limit, 2048-char URL cap, no db host port) and defers per-caller quotas to the identity model — settled residue. The QA 'minor' (doc reference) is trivial and non-blocking. The convergence trace shows the latest round is blocker-free and infosec-major-free, the lens set is stable (no churn), and the totals oscillation reflects taste-level re-litigation rather than new defects; ten rounds produced no surviving concrete, build-blocking defect grounded in the spec text.",
+  "downweighted": [
+    { "lens": "architectural", "severity": "major", "reason": "Misreads the spec: the TTL extension point is explicitly a query-only WHERE clause over columns already stored; no ALTER is required, so the 'cannot ship without ALTER' claim is contradicted by the spec's own mechanics." },
+    { "lens": "architectural", "severity": "minor", "reason": "The restart-loop concern is a named failure mode in §4 with three layered mitigations (depends_on gate, bounded retry, restart: on-failure) and a reasoned 60s budget; it is handled, not unhandled." },
+    { "lens": "infosec", "severity": "minor", "reason": "Restates a ratified PRD non-goal (no auth, hence no per-caller rate limit); the spec bounds the abuse surface with body/URL caps and no db host port, and defers quotas to the identity model — settled residue." },
+    { "lens": "QA", "severity": "minor", "reason": "Trivial documentation-reference nit with no build-blocking consequence." }
+  ],
+  "upheld": [] }
+```
